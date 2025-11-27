@@ -7,25 +7,24 @@
         <div class="course-list">
             <!-- V-FOR: Loop through the courses array and create one card for each course -->
             <!-- :KEY: Give each course a unique ID so Vue knows which card is which -->
-            <article 
-                v-for="course in courses"
-                :key="course.id"
-                class="course-card">
-                
-                <!-- {{ }} Show data from the component. course.title gets the title from each course -->
-                <h4>{{ course.title }}</h4>
-                <p>{{ course.description }}</p>
-                <p><strong>Duration:</strong> {{ course.duration }}</p>
-                <p><strong>Level:</strong> {{ course.level }}</p>
-            </article>
+            <CourseCard 
+                v-for="course in courses" 
+                :key="course.id" 
+                :course="course"
+            />
         </div>
     </div>
 </template>
 
 <!-- JAVASCRIPT SECTION -->
 <script>
+import CourseCard from './CourseCard.vue';
+
     export default {
         name: 'CourseCardsApp',
+        components: {
+            CourseCard
+        },
         
         // data() returns the information our component uses. Vue updates the page when this changes
         data() {
@@ -60,31 +59,9 @@
 </script>
 
 <style scoped>
-    .course-card-app {
-        border: 1px solid #ccc;
-        padding: 1rem;
-        border-radius: 8px;
-        background-color: #e6f7ff;
-    }
-
     .course-list {
         display: flex;
         flex-direction: column;
         gap: 1rem;
-    }
-
-    .course-card {
-        border: 1px solid #aaa;
-        padding: 1rem;
-        border-radius: 6px;
-        background-color: #ffffff;
-    }   
-
-    .course-card h4 {
-        margin: 0 0 0.5rem 0;
-    }
-
-    .course-card p {
-        margin: 0.25rem 0;
     }
 </style>
