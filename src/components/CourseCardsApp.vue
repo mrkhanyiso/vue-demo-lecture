@@ -11,6 +11,7 @@
                 v-for="course in courses" 
                 :key="course.id" 
                 :course="course"
+                @enroll="handleError"
             />
         </div>
     </div>
@@ -18,6 +19,7 @@
 
 <!-- JAVASCRIPT SECTION -->
 <script>
+import { handleError } from 'vue';
 import CourseCard from './CourseCard.vue';
 
     export default {
@@ -53,6 +55,12 @@ import CourseCard from './CourseCard.vue';
                         level: 'Beginner'
                     }
                 ]
+            }
+        },
+        methods: {
+            handleError(course){
+                this.selectedCourse = course;
+                alert(`Enrolled in ${course.title}!`);
             }
         }
     }

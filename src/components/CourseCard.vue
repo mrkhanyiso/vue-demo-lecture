@@ -23,7 +23,7 @@
             that tells the user which course they enrolled in. In code you might use
             course.id for data operations and course.title only for display.
         -->
-        <button @click="handleEnroll">Enroll Now</button>
+        <button type="button" @click="enroll">Enroll Now</button>
     </article>
 </template>
 
@@ -39,12 +39,10 @@
                 required: true // Helpful for beginners: Vue will warn if parent doesn't pass this prop
             }
         },
+        emits: ['enroll'], // Declare the 'enroll' event we might emit
         methods: {
-            // This method runs when the user clicks the button.
-            // In a real app you would likely emit an event to the parent or call an API.
-            handleEnroll() {
-                // Simple UX feedback for demo purposes
-                alert(`Enrolled in ${this.course.title}!`);
+            enroll() {
+                this.$emit('enroll', this.course);
             }
         }
     }
