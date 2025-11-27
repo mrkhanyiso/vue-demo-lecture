@@ -1,26 +1,47 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <main class="app">
+    <h1>Welcome to Vue Demo Lecture</h1>
+    <p>This is a simple Vue.js application to demonstrate basic concepts.</p>
+
+    <section>
+      <h2>App 1: Course Cards</h2>
+      <CourseCardsApp />
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>App 2: Feedback Board</h2>
+      <FeedbackBoardApp />
+    </section>
+  </main>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import CourseCardsApp from './components/CourseCardsApp.vue';
+import FeedbackBoardApp from './components/FeedbackBoardApp.vue';
 
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
+  // Import components when ready
+  // export default is used to define the component
+  export default {
+    name: 'App',
+    components: {
+      CourseCardsApp,
+      FeedbackBoardApp
+    }
   }
-}
 </script>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
+<style scoped>
+  .app {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    /* Let's use a clean modern font */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  section {
+    margin-top: 2rem;
+  }
 </style>
